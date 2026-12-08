@@ -14,9 +14,9 @@ export function Hero({ ready = true }: HeroProps) {
       id="topo"
       className="relative flex min-h-[100svh] flex-col overflow-hidden bg-cream"
     >
-      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-center px-6 pb-10 pt-[8.5rem] md:px-16 md:pt-[9.5rem] lg:px-24">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col items-center justify-end px-5 pb-5 pt-24 md:px-16 md:pb-12 lg:px-24">
         <motion.p
-          className="mt-6 max-w-[22rem] text-center text-[13px] font-light leading-[1.55] text-forest/55 md:mt-10 md:text-[14px]"
+          className="max-w-[20rem] text-center text-[12px] font-light leading-[1.5] text-forest/55 md:max-w-[22rem] md:text-[14px]"
           initial={{ opacity: 0, y: 6 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
           transition={{ ...soft, delay: 0 }}
@@ -27,7 +27,7 @@ export function Hero({ ready = true }: HeroProps) {
         </motion.p>
 
         <motion.h1
-          className="relative z-20 mt-6 whitespace-nowrap text-center font-display text-[clamp(2.75rem,9.5vw,7rem)] leading-none tracking-[-0.035em] text-forest md:mt-8"
+          className="relative z-20 mt-3 whitespace-nowrap text-center font-display text-[clamp(2.4rem,11vw,7rem)] leading-none tracking-[-0.035em] text-forest md:mt-6"
           initial={{ opacity: 0, y: 10 }}
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
           transition={{ ...soft, delay: 0.04 }}
@@ -49,7 +49,6 @@ export function Hero({ ready = true }: HeroProps) {
             decoding="async"
           />
         </motion.div>
-
       </div>
     </section>
   )
