@@ -21,11 +21,25 @@ function readPlate(): PlateBox | null {
   const el = document.getElementById('hero-plate')
   if (!el) return null
   const r = el.getBoundingClientRect()
+  // Ignora medição inválida (layout ainda não estabilizou)
+  if (r.width < 48 || r.height < 48) return null
   return {
     top: r.top,
     left: r.left,
     right: window.innerWidth - r.right,
     bottom: window.innerHeight - r.bottom,
+  }
+}
+
+/** Fallback: faixa inferior ~70% — evita slit preso se a placa falhar */
+function fallbackPlate(w: number, h: number): PlateBox {
+  const top = Math.round(h * 0.28)
+  const side = Math.max(16, Math.round(w * 0.04))
+  return {
+    top,
+    left: side,
+    right: side,
+    bottom: Math.max(12, Math.round(h * 0.02)),
   }
 }
 
@@ -35,15 +49,29 @@ export function PageIntro({ onComplete, onReady }: PageIntroProps) {
   const [viewport, setViewport] = useState({ w: 0, h: 0 })
 
   useEffect(() => {
+    let alive = true
+    let poll: number | undefined
+
     const measure = () => {
+      if (!alive) return
       setViewport({ w: window.innerWidth, h: window.innerHeight })
       const box = readPlate()
-      if (box) setPlate(box)
+      if (box) {
+        setPlate(box)
+        if (poll !== undefined) {
+          window.clearInterval(poll)
+          poll = undefined
+        }
+      }
     }
 
     measure()
-    const raf = requestAnimationFrame(measure)
+    const raf1 = requestAnimationFrame(measure)
+    const raf2 = requestAnimationFrame(() => requestAnimationFrame(measure))
     window.addEventListener('resize', measure)
+
+    // Remedeia até a placa ter tamanho real (fontes / layout)
+    poll = window.setInterval(measure, 100)
 
     const openTimer = window.setTimeout(() => {
       measure()
@@ -51,6 +79,10 @@ export function PageIntro({ onComplete, onReady }: PageIntroProps) {
     }, 850)
 
     const clearTimer = window.setTimeout(() => {
+      if (poll !== undefined) {
+        window.clearInterval(poll)
+        poll = undefined
+      }
       setPhase('clear')
       onReady?.()
     }, 2000)
@@ -58,8 +90,11 @@ export function PageIntro({ onComplete, onReady }: PageIntroProps) {
     const goneTimer = window.setTimeout(() => setPhase('gone'), 2550)
 
     return () => {
-      cancelAnimationFrame(raf)
+      alive = false
+      cancelAnimationFrame(raf1)
+      cancelAnimationFrame(raf2)
       window.removeEventListener('resize', measure)
+      if (poll !== undefined) window.clearInterval(poll)
       window.clearTimeout(openTimer)
       window.clearTimeout(clearTimer)
       window.clearTimeout(goneTimer)
@@ -68,11 +103,12 @@ export function PageIntro({ onComplete, onReady }: PageIntroProps) {
 
   const h = viewport.h || (typeof window !== 'undefined' ? window.innerHeight : 800)
   const w = viewport.w || (typeof window !== 'undefined' ? window.innerWidth : 1200)
-  const midY = plate ? plate.top + (h - plate.top - plate.bottom) / 2 : h / 2
+  const target = plate ?? fallbackPlate(w, h)
+  const midY = target.top + (h - target.top - target.bottom) / 2
   const slit = 2
 
   const insets =
-    phase === 'brand' || !plate
+    phase === 'brand'
       ? {
           top: Math.max(midY - 140, 0),
           bottom: Math.max(h - midY - 140, 0),
@@ -80,7 +116,7 @@ export function PageIntro({ onComplete, onReady }: PageIntroProps) {
           right: w / 2 - slit / 2,
         }
       : phase === 'open'
-        ? plate
+        ? target
         : { top: 0, left: 0, right: 0, bottom: 0 }
 
   const showBrand = phase === 'brand'
