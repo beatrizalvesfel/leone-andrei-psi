@@ -7,7 +7,7 @@ export function Topics() {
     <section id="atuacao" className="section-pad bg-cream-light">
       <div className="mx-auto max-w-[1440px] px-6 md:px-[102px]">
         <FadeIn>
-          <h2 className="max-w-[720px] font-display text-[36px] leading-[0.95] tracking-[-0.01em] md:text-[50px]">
+          <h2 className="mx-auto max-w-[720px] text-center font-display text-[36px] leading-[0.95] tracking-[-0.01em] md:mx-0 md:text-left md:text-[50px]">
             <span className="text-accent">Temas que podemos</span> olhar juntos
           </h2>
         </FadeIn>

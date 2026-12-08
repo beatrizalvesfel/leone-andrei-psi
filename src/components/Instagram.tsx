@@ -113,7 +113,7 @@ export function Instagram() {
   return (
     <section id="instagram" className="section-pad bg-cream-light">
       <div className="mx-auto max-w-[1440px] px-6 md:px-[102px]">
-        <FadeIn className="mb-12 flex flex-col gap-5 md:mb-16 md:flex-row md:items-end md:justify-between">
+        <FadeIn className="mb-12 flex flex-col items-center gap-5 text-center md:mb-16 md:flex-row md:items-end md:justify-between md:text-left">
           <div>
             <h2 className="font-display text-[36px] leading-[1.05] tracking-[-0.01em] md:text-[50px]">
               <span className="text-accent">Me acompanhe</span> também no Instagram

@@ -52,15 +52,15 @@ export function Header({ ready = true }: HeaderProps) {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div
-        className={`mx-auto max-w-[1440px] px-4 transition-all duration-500 md:px-8 ${
+        className={`mx-auto max-w-[1440px] px-4 transition-[padding] duration-500 md:px-8 ${
           solid ? 'pt-3' : 'pt-0'
         }`}
       >
         <div
           className={`flex h-[84px] items-center justify-between px-4 transition-all duration-500 md:px-10 ${
             solid
-              ? 'rounded-2xl border border-forest/10 bg-cream/90 shadow-[0_12px_40px_rgba(36,51,40,0.08)] backdrop-blur-xl'
-              : 'bg-transparent'
+              ? 'rounded-2xl bg-cream/90 shadow-[0_12px_40px_rgba(36,51,40,0.1)] ring-1 ring-forest/8 backdrop-blur-xl'
+              : 'rounded-none bg-transparent shadow-none ring-0'
           }`}
         >
           <motion.div

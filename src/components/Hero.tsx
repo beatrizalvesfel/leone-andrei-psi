@@ -32,7 +32,7 @@ export function Hero({ ready = true }: HeroProps) {
           animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
           transition={{ ...soft, delay: 0.04 }}
         >
-          O que está <span className="text-accent">por trás</span>
+          O que está por trás
         </motion.h1>
 
         <motion.div

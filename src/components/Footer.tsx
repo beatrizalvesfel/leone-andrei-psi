@@ -4,10 +4,10 @@ import { CRP, NAV_LINKS } from '../lib/constants'
 export function Footer() {
   return (
     <footer className="bg-forest-deep">
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-6 pt-10 pb-7 md:flex-row md:items-center md:justify-between md:gap-8 md:px-[102px]">
+      <div className="mx-auto flex max-w-[1440px] flex-col items-center gap-8 px-6 pt-12 pb-8 md:flex-row md:items-center md:justify-between md:gap-8 md:px-[102px] md:pt-10 md:pb-7">
         <Logo tone="light" />
 
-        <nav className="flex flex-wrap items-center gap-x-6 gap-y-3">
+        <nav className="flex w-full max-w-[320px] flex-col items-center gap-3 md:max-w-none md:w-auto md:flex-row md:flex-wrap md:items-center md:justify-end md:gap-x-6 md:gap-y-3">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
@@ -22,7 +22,7 @@ export function Footer() {
 
       <div className="mx-auto max-w-[1440px] px-6 md:px-[102px]">
         <div className="h-px w-full bg-white/20" aria-hidden />
-        <p className="py-4 text-center text-[10px] font-light tracking-[0.12em] text-cream-soft/45">
+        <p className="py-5 text-center text-[10px] font-light tracking-[0.12em] text-cream-soft/45 md:py-4">
           Psicólogo | {CRP}
         </p>
       </div>

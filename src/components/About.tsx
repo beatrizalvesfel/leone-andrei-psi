@@ -14,7 +14,7 @@ export function About() {
       />
 
       <div className="relative z-10 mx-auto grid max-w-[1440px] items-center gap-14 px-6 md:grid-cols-2 md:gap-20 md:px-[102px]">
-        <FadeIn direction="left" className="flex flex-col gap-7">
+        <FadeIn direction="left" className="flex flex-col items-center gap-7 text-center md:items-start md:text-left">
           <h2 className="font-display text-[40px] leading-[0.95] tracking-[-0.01em] md:text-[54px]">
             <span className="text-accent">Olá, eu sou o </span>
             Leone Andrei

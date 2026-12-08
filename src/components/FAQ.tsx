@@ -61,7 +61,7 @@ export function FAQ() {
   return (
     <section id="duvidas" className="section-pad bg-cream">
       <div className="mx-auto grid max-w-[1440px] items-start gap-14 px-6 md:grid-cols-[minmax(0,380px)_1fr] md:gap-20 md:px-[102px]">
-        <FadeIn direction="left" className="flex flex-col gap-6 md:sticky md:top-32">
+        <FadeIn direction="left" className="flex flex-col items-center gap-6 text-center md:sticky md:top-32 md:items-start md:text-left">
           <h2 className="font-display text-[36px] leading-[1.05] tracking-[-0.01em] md:text-[50px]">
             <span className="text-accent">Ainda com</span> dúvidas?
           </h2>
