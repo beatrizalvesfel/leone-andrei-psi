@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useState } from 'react'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { About } from './components/About'
@@ -7,13 +8,34 @@ import { Instagram } from './components/Instagram'
 import { FAQ } from './components/FAQ'
 import { Footer } from './components/Footer'
 import { WhatsAppFloat } from './components/WhatsAppFloat'
+import { PageIntro } from './components/PageIntro'
+import { lockScroll, unlockScroll } from './lib/scroll-lock'
 
 export default function App() {
+  const [ready, setReady] = useState(false)
+  const [unlocked, setUnlocked] = useState(false)
+
+  const handleReady = useCallback(() => {
+    setReady(true)
+    unlockScroll()
+  }, [])
+
+  const handleIntroComplete = useCallback(() => {
+    setUnlocked(true)
+  }, [])
+
+  useEffect(() => {
+    lockScroll()
+    return () => unlockScroll()
+  }, [])
+
   return (
-    <div className="min-h-screen bg-cream">
-      <Header />
+    <div className="site-grain min-h-screen bg-cream">
+      <PageIntro onReady={handleReady} onComplete={handleIntroComplete} />
+
+      <Header ready={ready} />
       <main>
-        <Hero />
+        <Hero ready={ready} />
         <About />
         <Topics />
         <HowItWorks />
@@ -21,7 +43,7 @@ export default function App() {
         <FAQ />
       </main>
       <Footer />
-      <WhatsAppFloat />
+      {unlocked && <WhatsAppFloat />}
     </div>
   )
 }

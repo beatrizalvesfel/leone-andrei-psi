@@ -16,21 +16,21 @@ export function FadeIn({
 }: FadeInProps) {
   const offset =
     direction === 'up'
-      ? { y: 28, x: 0 }
+      ? { y: 36, x: 0 }
       : direction === 'left'
-        ? { x: -32, y: 0 }
+        ? { x: -40, y: 0 }
         : direction === 'right'
-          ? { x: 32, y: 0 }
+          ? { x: 40, y: 0 }
           : { x: 0, y: 0 }
 
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, ...offset }}
-      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      initial={{ opacity: 0, filter: 'blur(6px)', ...offset }}
+      whileInView={{ opacity: 1, filter: 'blur(0px)', x: 0, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{
-        duration: 0.7,
+        duration: 0.9,
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}
